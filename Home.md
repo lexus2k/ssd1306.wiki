@@ -78,6 +78,8 @@ Ssd1306 library requires at least c++11 and c99 (by default Digispark package mi
 
 ## Setting up
 
+*Hardware setup is described [here](https://github.com/lexus2k/ssd1306/wiki/Hardware-setup)
+
 *Setting up for Arduino: (variant 1)*
  * Download source from https://github.com/lexus2k/ssd1306
  * Put the sources to Arduino/libraries/ folder
