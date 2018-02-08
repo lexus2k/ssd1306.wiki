@@ -49,14 +49,14 @@ configurable through API.
  * i2c ssd1306 128x32 oled display
  * spi ssd1306 128x64 oled display
  * spi ssd1331 96x64 RGB oled display
- * spi pcd8544 84x48 nokia 5110 led display (experimental support)
+ * spi pcd8544 84x48 nokia 5110 led display
 
 ## Supported platforms
 
 | **Platforms** | **I2C** | **SPI** | **Comments** |
 | :-------- |:---:|:---:|:---------|
 | **Arduino** |     |     |          |
-| Attiny85, Attiny45  |  X  |  X  | Refer to [Damellis attiny package](https://raw.githubusercontent.com/damellis/attiny/ide-1.6.x-boards-manager/package_damellis_attiny_index.json) |
+| Attiny85, Attiny45  |  X  |     | Refer to [Damellis attiny package](https://raw.githubusercontent.com/damellis/attiny/ide-1.6.x-boards-manager/package_damellis_attiny_index.json) |
 | Atmega328p, Atmega168  |  X  |  X  |    |
 | Atmega2560  |  X  |  X  |    |
 | Digispark, including PRO version  |  X  |  X  |  check [examples compatibility list](examples/Digispark_compatibility.txt)  |
@@ -64,7 +64,7 @@ configurable through API.
 | ESP32  |  X  |  X  | check [examples compatibility list](examples/ESP8266_compatibility.txt)   |
 | **Plain AVR** |   |     |          |
 | Attiny85, Attiny45 |  X  |     |         |
-| Atmega328p, Atmega168 |  X  |     |         |
+| Atmega328p, Atmega168 |  X  |  X  |         |
 | **Linux**  |    |     |          |
 | Raspberry Pi |  X  |      | i2c-dev  |
 
@@ -126,5 +126,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
