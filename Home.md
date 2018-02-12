@@ -15,7 +15,7 @@ Do not forget pull-up resistors for i2c lines.
  * The library uses as little Flash memory as possible
  * Supports many interfaces:
    * i2c (software implementation, via Wire library, AVR Twi, Linux i2c-dev)
-   * spi (4-wire spi via Arduino SPI library)
+   * spi (4-wire spi via Arduino SPI library, AVR Spi, AVR USI module)
  * Usage of very little of SRAM:
    * Attiny85 with Damellis package (minimum 25 bytes of SRAM)
    * Atmega328p (minimum 56 bytes of SRAM)
@@ -56,14 +56,14 @@ configurable through API.
 | **Platforms** | **I2C** | **SPI** | **Comments** |
 | :-------- |:---:|:---:|:---------|
 | **Arduino** |     |     |          |
-| Attiny85, Attiny45  |  X  |     | Refer to [Damellis attiny package](https://raw.githubusercontent.com/damellis/attiny/ide-1.6.x-boards-manager/package_damellis_attiny_index.json) |
+| Attiny85, Attiny45  |  X  |  X  | Refer to [Damellis attiny package](https://raw.githubusercontent.com/damellis/attiny/ide-1.6.x-boards-manager/package_damellis_attiny_index.json) |
 | Atmega328p, Atmega168  |  X  |  X  |    |
 | Atmega2560  |  X  |  X  |    |
 | Digispark, including PRO version  |  X  |  X  |  check [examples compatibility list](examples/Digispark_compatibility.txt)  |
 | ESP8266  |  X  |  X  | check [examples compatibility list](examples/ESP8266_compatibility.txt)   |
 | ESP32  |  X  |  X  | check [examples compatibility list](examples/ESP8266_compatibility.txt)   |
 | **Plain AVR** |   |     |          |
-| Attiny85, Attiny45 |  X  |     |         |
+| Attiny85, Attiny45 |  X  |  X  |         |
 | Atmega328p, Atmega168 |  X  |  X  |         |
 | **Linux**  |    |     |          |
 | Raspberry Pi |  X  |      | i2c-dev  |
