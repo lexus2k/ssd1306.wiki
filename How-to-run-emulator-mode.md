@@ -8,12 +8,12 @@ Please remember: since emulation runs on HOST OS, the code will be compiled with
 
 There is a library located at `ssd1306/tools/sdl_core`, which implements OLED display emulation. The library code is easy, and you can add support you need directly to this library.
 
-## Preparing environment
+## Preparing environment for Linux
 
 Emulator needs SDL2 library installed:
 > sudo apt-get install libsdl2-dev
 
-## Compiling example and running emulation
+## Compiling example and running emulation in Linux
 
 There is helper script in `ssd1306/tools` directory: ./build_and_run.sh
 The following command will run example:
@@ -25,3 +25,14 @@ If you use old shell, then the script may not work correctly (due to the issue w
 > make -f Makefile.linux SDL_EMULATION=y PROJECT=ssd1306_demo flash
 
 flash target for Linux platform makes system to run compiled binary.
+
+## Preparing environment for Windows
+
+Currently only MINGW32 is supported. First, Install MinGW32 (https://sourceforge.net/projects/mingw/files/Installer/). Next, emulator needs SDL2 library installed, install SDL2 for MinGW32 per [Instructions](http://lazyfoo.net/tutorials/SDL/01_hello_SDL/windows/mingw/index.php). Remember, you need to install SDL2!
+
+## Compiling example and running emulation in Windows
+
+For MinGW32 use the script below:
+> cd ssd1306\tools
+> build_and_run.bat ssd1306_demo
+
