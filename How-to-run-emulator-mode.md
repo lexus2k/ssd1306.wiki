@@ -33,6 +33,6 @@ Currently only MINGW32 is supported. First, Install MinGW32 (https://sourceforge
 ## Compiling example and running emulation in Windows
 
 For MinGW32 use the script below:
-> cd ssd1306\tools
+> cd ssd1306\tools<br>
 > build_and_run.bat ssd1306_demo
 
