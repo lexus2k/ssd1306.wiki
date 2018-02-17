@@ -1,23 +1,64 @@
 # HOW to add new interface to ssd1306 library
 
+These actions can be required if OLED display controller, you use, supports some non-standard interface.
+
 ## Adding new interface
 
 If you need to add support for new interface to the library, just implement
-interface specific functions and assign them to function pointers:
+interface specific functions and assign them to function pointers, defined in intf/ssd1306_interface.h header file:
 
 ```cpp
 #include "intf/ssd1306_interface.h"
 
+void interfaceInit(void)
+{
+    // do what you need to do to initialize interface HW here
+}
+
+void transmissionStart(void)
+{
+    // Prepare your interface for transmission
+}
+
+void transmissionEnd(void)
+{
+    // Complete transmission here
+}
+
+void interfaceSendByte(uint8_t data)
+{
+    // send byte over interface, you use
+}
+
+void interfaceClose(void)
+{
+    // Close your interface communication. Usually this line is required for Linux only
+}
+
+void transmissionCommandStart(void)
+{
+    // Usually this functions calls ssd1306_startTransmission() and
+    // then switches interface to command mode. For i2c, it is sending 0x00.
+}
+
+void transmissionDataStart(void)
+{
+    // Usually this functions calls ssd1306_startTransmission() and
+    // then switches interface to data mode. For i2c, it is sending 0x40.
+}
+
 void setup()
 {
-    ssd1306_startTransmission = &myStartTransmissionFunc;
-    ssd1306_endTransmission   = &myEndTransmissionFunc;
-    ssd1306_sendByte          = &mySendByteToInterfaceFunc;
-    ssd1306_commandStart      = &myStartCommandModeTransmissionFunc;
-    ssd1306_dataStart         = &myStartDataModeTransmissionFunc;
+    ssd1306_startTransmission = &transmissionStart;
+    ssd1306_endTransmission   = &transmissionEnd;
+    ssd1306_sendByte          = &interfaceSendByte;
+    ssd1306_closeInterface    = &interfaceClose;
+    ssd1306_commandStart      = &transmissionCommandStart;
+    ssd1306_dataStart         = &transmissionDataStart;
     ...
     # init your interface here
-    myInterfaceInit();
+    interfaceInit();
+    # init your display here
     ssd1306_128x64_init();
 }
 ```
