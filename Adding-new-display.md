@@ -26,7 +26,7 @@ void    myDisplayInit()
     s_displayHeight = 64;
     ssd1306_setRamBlock = &mySetRamBlockFunc;
     ssd1306_nextRamPage = &myNextPageFunc;
-    ssd1306_setRamPos = mySetRamAddressFunc;
+    ssd1306_sendBytes = &mySendBytesFunc;
     # Put you LCD initialization code here
     ...
 }
