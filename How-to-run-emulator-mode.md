@@ -4,6 +4,8 @@ The library supports SSD1306/SSD1331 OLED emulation mode, so you can check your 
 At present only Linux OS and MinGW32 are supported, but you're welcome to add true Windows OS support.
 Please remember: since emulation runs on HOST OS, the code will be compiled with host gcc/g++ compiler.
 
+![Arkanoid](img/arkanoid_intro.png)
+
 ## Emulator core
 
 There is a library located at `ssd1306/tools/sdl_core`, which implements OLED display emulation. The library code is easy, and you can add support you need directly to this library.
