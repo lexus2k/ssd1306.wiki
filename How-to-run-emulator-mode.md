@@ -30,7 +30,9 @@ flash target for Linux platform makes system to run compiled binary.
 
 ## Preparing environment for Windows
 
-Currently only MINGW32 is supported. First, Install MinGW32 (https://sourceforge.net/projects/mingw/files/Installer/). Next, emulator needs SDL2 library installed, install SDL2 for MinGW32 per [Instructions](http://lazyfoo.net/tutorials/SDL/01_hello_SDL/windows/mingw/index.php). Remember, you need to install SDL2!
+Currently only MINGW32 is supported.
+  * First, Install MinGW32 (https://sourceforge.net/projects/mingw/files/Installer/). Next, emulator needs SDL2 library installed
+  * install SDL2 for MinGW32 per [Instructions](http://lazyfoo.net/tutorials/SDL/01_hello_SDL/windows/mingw/index.php). Remember, you need to install SDL2!
 
 ## Compiling example and running emulation in Windows
 
