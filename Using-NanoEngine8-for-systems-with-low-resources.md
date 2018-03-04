@@ -1,4 +1,4 @@
-_**At present NanoEngine8 is available only in 14.11_Arduboy branch.**_
+_**At present NanoEngine8 is available only in [14.11_Arduboy](https://github.com/lexus2k/ssd1306/tree/14.11_arduboy) branch.**_
 ***
 
 # Using NanoEngine8 for systems with low resources
