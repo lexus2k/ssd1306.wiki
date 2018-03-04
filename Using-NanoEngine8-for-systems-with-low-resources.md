@@ -110,7 +110,7 @@ void loop()
     if (engine.pressed( BUTTON_DOWN ))  point.y = +1;
     engine.refresh(rect);            // Update screen content at old rect position
     rect += point;                   // Move rect according to pressed keys
-    engine.refresh(rect);            // Update screen content at old new position
+    engine.refresh(rect);            // Update screen content at new rect position
     engine.display();                // refresh display content
 }
 ```
