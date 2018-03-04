@@ -29,6 +29,8 @@ There is no such issue for Arduboy, since it uses monochrome OLED ssd1306 with o
 
 ## Simple NanoEngine8 demo
 
+![Rectangle](img/simple_engine_demo.png)
+
 ```cpp
 #include "ssd1306.h"
 #include "nano_engine.h"
