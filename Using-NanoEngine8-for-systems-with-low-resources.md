@@ -42,7 +42,7 @@ bool drawAll()
 {
     engine.canvas.clear();
     engine.canvas.drawRect(15,12,70,55,RGB_COLOR8(255,255,0));
-    return true;   // if false is return, the engine skips update
+    return true;   // if to return false, the engine will skip this part of screen update
 }
 
 void setup()
@@ -83,7 +83,7 @@ bool drawAll()
 {
     engine.canvas.clear();
     engine.canvas.drawRect(rect,RGB_COLOR8(255,255,0));   // draw rect in buffer
-    return true;   // if false is return, the engine skips update
+    return true;
 }
 
 void setup()
