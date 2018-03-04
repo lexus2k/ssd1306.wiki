@@ -8,6 +8,7 @@ _**At present NanoEngine8 is available only in 14.11_Arduboy branch.**_
   * [Introduction](#introduction)
   * [Main idea of NanoEngine8](#main-idea-of-nanoengine8)
   * [Simple NanoEngine8 demo](#simple-nanoengine8-demo)
+  * [Reading keys with NanoEngine8](#reading-keys-with-nanoengine8)
 
 [tocend]: # (toc end)
 
@@ -62,5 +63,54 @@ void loop()
     if (!engine.nextFrame()) return;
     engine.refresh();  // Makes engine to refresh whole display content
     engine.display();
+}
+```
+
+## Reading keys with NanoEngine8
+
+What, if you want to move you yellow rectangle. There is easy way to do this with NanoEngine8. The engine supports up-to 6 keys: `BUTTON_DOWN`, `BUTTON_LEFT`, `BUTTON_RIGHT`, `BUTTON_UP`, `BUTTON_A`, `BUTTON_B`. All you need it to say the engine how it can get buttons state on your board. There are already 2 built-in implementations: `connectArduboyKeys()` allows to use Arduboy platform hardware (remember that you need to replace ssd1306 oled with ssd1331 oled), and `connectZKeypad()` allows to use standard 5-keys Z-keypad (you can find it on E-bay). Or you can set custom key processing handler via `connectCustomKeys()` and implement your own hardware driver.
+
+Example of using Z-keypad to move rectangle.
+```cpp
+#include "ssd1306.h"
+#include "nano_engine.h"
+
+NanoEngine8 engine;
+
+NanoRect rect = { {15,12}, {60,35} }; // Lets make rect smaller than in previous example
+
+bool drawAll()
+{
+    engine.canvas.clear();
+    engine.canvas.drawRect(rect,RGB_COLOR8(255,255,0));   // draw rect in buffer
+    return true;   // if false is return, the engine skips update
+}
+
+void setup()
+{
+    /* Set font to use in the game. The font has only capital letters and digits */
+    ssd1306_setFixedFont(ssd1306xled_font6x8_AB);
+    /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
+    ssd1331_96x64_spi_init(3, 4, 5);
+
+    engine.begin();
+    engine.setFrameRate(30);
+    engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
+    engine.connectZKeypad(0);        // Connect ADC-buttons Z-keypad to analog A0 pin
+    engine.refresh();                // Makes engine to refresh whole display content at start-up
+}
+
+void loop()
+{
+    if (!engine.nextFrame()) return;
+    NanoPoint point = {0,0};
+    if (engine.pressed( BUTTON_RIGHT )) point.x = +1;
+    if (engine.pressed( BUTTON_LEFT ))  point.x = -1;
+    if (engine.pressed( BUTTON_UP ))    point.y = -1;
+    if (engine.pressed( BUTTON_DOWN ))  point.y = +1;
+    engine.refresh(rect);            // Update screen content at old rect position
+    rect += point;                   // Move rect according to pressed keys
+    engine.refresh(rect);            // Update screen content at old new position
+    engine.display();                // refresh display content
 }
 ```
