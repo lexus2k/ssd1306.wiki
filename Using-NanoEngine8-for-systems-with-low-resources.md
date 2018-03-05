@@ -47,8 +47,6 @@ bool drawAll()
 
 void setup()
 {
-    /* Set font to use in the game. The font has only capital letters and digits */
-    ssd1306_setFixedFont(ssd1306xled_font6x8_AB);
     /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
     ssd1331_96x64_spi_init(3, 4, 5);
 
@@ -88,8 +86,6 @@ bool drawAll()
 
 void setup()
 {
-    /* Set font to use in the game. The font has only capital letters and digits */
-    ssd1306_setFixedFont(ssd1306xled_font6x8_AB);
     /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
     ssd1331_96x64_spi_init(3, 4, 5);
 
