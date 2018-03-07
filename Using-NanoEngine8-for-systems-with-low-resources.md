@@ -41,7 +41,8 @@ NanoEngine8 engine;
 bool drawAll()
 {
     engine.canvas.clear();
-    engine.canvas.drawRect(15,12,70,55,RGB_COLOR8(255,255,0));
+    engine.canvas.setColor(RGB_COLOR8(255,255,0));
+    engine.canvas.drawRect(15,12,70,55);
     return true;   // if to return false, the engine will skip this part of screen update
 }
 
@@ -80,7 +81,8 @@ NanoRect rect = { {15,12}, {60,35} }; // Lets make rect smaller than in previous
 bool drawAll()
 {
     engine.canvas.clear();
-    engine.canvas.drawRect(rect,RGB_COLOR8(255,255,0));   // draw rect in buffer
+    engine.canvas.setColor(RGB_COLOR8(255,255,0));
+    engine.canvas.drawRect(rect);   // draw rect in buffer
     return true;
 }
 
