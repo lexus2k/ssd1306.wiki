@@ -3,6 +3,7 @@
 [tocstart]: # (toc start)
 
   * [How to reduce code size](#how-to-reduce-code-size)
+  * [How to debug application](#how-to-debug-application)
 
 [tocend]: # (toc end)
 
@@ -12,3 +13,12 @@
 
 For atmega328p ssd1331 display initialization code needs 392 bytes, but you also need to initialize SPI interface to communicate with display module. Arduino SPI library for atmega328p eats another 892 bytes. Adding single `ssd1306_clearScreen()` to your program need another 88 bytes of flash (calling `ssd1306_clearScreen()` twice from the sketch needs 88 bytes for first call + 4 bytes for second call). Thus, the idea is clear: it is ok to call specific function several times from source code, but number of different used functions should be reduced. <br><br>
 There is very helpful script for AVR controllers in ssd1306/tools directory: `avrparse.bat` for Windows and `avrparse.sh` for Linux, it provides detailed information on functions and data variables space consumption.
+
+## How to debug application
+
+When working with micro controllers debugging application takes much time. It is big deal to get logs from the program running on micro controller. There are several ways to solve the problem:
+  1. use hardware jtag debugger (not always available by hand)
+  2. use serial port communication to get run-time logs (log places of interest to Serial port, and collect logs on PC).
+  3. use [SDL emulation](../How-to-run-emulator-mode) mode, embedded to ssd1306 library, and run your code on PC.
+
+The third-way greatly speeds up code development, since you use all standard PC debugging tools, but requires some accuracy from developer when working with hardware. All ssd1306 examples can be run on PC (both in Linux and Windows OS), you can use them as start point for your project.
