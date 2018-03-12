@@ -147,9 +147,7 @@ void setup()
 {
     /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
     ssd1331_96x64_spi_init(3, 4, 5);
-
     engine.begin();
-    engine.setFrameRate(30);
     engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
     engine.refresh();                // Makes engine to refresh whole display content at start-up
 }
