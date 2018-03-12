@@ -9,6 +9,7 @@ _**At present NanoEngine is available only in [14.11_Arduboy](https://github.com
   * [Main idea of NanoEngine8](#main-idea-of-nanoengine8)
   * [Simple NanoEngine8 demo](#simple-nanoengine8-demo)
   * [Reading keys with NanoEngine8](#reading-keys-with-nanoengine8)
+  * [Draw monochrome bitmap](#draw-monochrome-bitmap)
 
 [tocend]: # (toc end)
 
@@ -16,7 +17,7 @@ _**At present NanoEngine is available only in [14.11_Arduboy](https://github.com
 ## Introduction
 
 Many applications use double-buffered output to physical display to avoid flickering effect, when a user observed non-completed picture for a short time. When working with color OLED/LCD displays like ssd1331, some micro-controllers do not have enough RAM to fit display buffer in. For example, in 8-bit mode ssd1331 OLED display needs 6144 bytes (`96*64`). But simple micro-controller like Atmega328 has only 2KiB, and Attiny85 has only 512B of RAM. But with ssd1306 library you still can create applications for those ones with good graphics.
-ssd1306 library represents NanoEngine8, intended to be used with color OLED displays. Digit 8 means that engine implements 8-bit color mode. Refer to arkanoid8 as example, which can be run even on small Attiny85 with color ssd1331 display.
+ssd1306 library represents NanoEngine8, intended to be used with color OLED displays. Digit 8 means that engine implements 8-bit color mode. Refer to arkanoid8 as example, which can be run even on small Attiny85 with color ssd1331 display. The system supports NanoEngine1 for monochrome OLED displays and NanoEngine8 for 8-bit RGB OLD displays.
 
 ## Main idea of NanoEngine8
 
@@ -109,6 +110,53 @@ void loop()
     engine.refresh(rect);            // Update screen content at old rect position
     rect += point;                   // Move rect according to pressed keys
     engine.refresh(rect);            // Update screen content at new rect position
+    engine.display();                // refresh display content
+}
+```
+
+## Draw monochrome bitmap
+
+```cpp
+#include "ssd1306.h"
+#include "nano_engine.h"
+
+NanoEngine8 engine;
+
+const uint8_t heartSprite[8] PROGMEM =
+{
+    0B00001110,
+    0B00011111,
+    0B00111111,
+    0B01111110,
+    0B01111110,
+    0B00111101,
+    0B00011001,
+    0B00001110
+};
+
+bool drawAll()
+{
+    engine.canvas.clear();
+    engine.canvas.setColor(RGB_COLOR8(255,0,0));
+    engine.canvas.drawBitmap1(10, 20, 8, 8, heartSprite);
+    return true;
+}
+
+void setup()
+{
+    /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
+    ssd1331_96x64_spi_init(3, 4, 5);
+
+    engine.begin();
+    engine.setFrameRate(30);
+    engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
+    engine.connectZKeypad(0);        // Connect ADC-buttons Z-keypad to analog A0 pin
+    engine.refresh();                // Makes engine to refresh whole display content at start-up
+}
+
+void loop()
+{
+    if (!engine.nextFrame()) return;
     engine.display();                // refresh display content
 }
 ```
