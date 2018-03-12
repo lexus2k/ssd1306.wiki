@@ -137,7 +137,8 @@ const uint8_t heartSprite[8] PROGMEM =
 bool drawAll()
 {
     engine.canvas.clear();
-    engine.canvas.setColor(RGB_COLOR8(255,0,0));
+    engine.canvas.setMode(0);  // We want to draw non-transparent bitmap
+    engine.canvas.setColor(RGB_COLOR8(255,0,0));  // draw with red color
     engine.canvas.drawBitmap1(10, 20, 8, 8, heartSprite);
     return true;
 }
@@ -150,7 +151,6 @@ void setup()
     engine.begin();
     engine.setFrameRate(30);
     engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
-    engine.connectZKeypad(0);        // Connect ADC-buttons Z-keypad to analog A0 pin
     engine.refresh();                // Makes engine to refresh whole display content at start-up
 }
 
