@@ -10,6 +10,7 @@ _**At present NanoEngine is available only in [14.11_Arduboy](https://github.com
   * [Simple NanoEngine8 demo](#simple-nanoengine8-demo)
   * [Reading keys with NanoEngine8](#reading-keys-with-nanoengine8)
   * [Draw monochrome bitmap](#draw-monochrome-bitmap)
+  * [What if not to use draw callbacks](#what-if-not-to-use-draw-callbacks)
 
 [tocend]: # (toc end)
 
@@ -158,5 +159,34 @@ void loop()
 {
     if (!engine.nextFrame()) return;
     engine.display();                // refresh display content
+}
+```
+
+## What if not to use draw callbacks
+
+If you don't want to use draw callbacks in your application, but still need a power of NanoEngine, then there is one way for you: to use full-screen double-buffering with NanoEngine. The example, you will find below, shows how to use full-screen double buffering for monochrome 128x64 ssd1306 oled display. This example can be run on Atmega328p and more powerful micro controllers. It clears back-buffer every time engine says to redraw the frame. But you can preserve previously prepared image by removing call to `engine.canvas.clear()`.
+
+```cpp
+#include "ssd1306.h"
+#include "nano_engine.h"
+
+NanoEngine<BUFFER_128x64_MONO> engine;
+
+void setup()
+{
+    // Init SPI 128x64 monochrome oled.
+    // 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C
+    ssd1306_128x64_spi_init(3, 4, 5);
+
+    engine.begin();
+    engine.setFrameRate(30);
+}
+
+void loop()
+{
+    if (!engine.nextFrame()) return;
+    engine.canvas.clear();    // This step can be removed, if you don't want to clear buffer
+    engine.canvas.drawRect(15,12,70,55);
+    engine.display();
 }
 ```
