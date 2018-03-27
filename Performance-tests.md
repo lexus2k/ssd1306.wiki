@@ -1,3 +1,6 @@
+LCD: ssd1306 128x64 monochrome<br>
+MCU: Atmega328p
+
 ## Performance SPI tests (ssd1306 128x64 spi) as for 26 MAR 2018
 
 | **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas** | **ssd1306 nano engine** | **Adafruit_SSD1306** | **U8G2** |
