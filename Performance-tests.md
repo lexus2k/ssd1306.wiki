@@ -3,7 +3,7 @@ MCU: Atmega328p
 
 ## Performance SPI tests (ssd1306 128x64 spi) as for 27 MAR 2018
 
-| **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas** | **ssd1306 nano engine** | **Adafruit_SSD1306** | **U8G2** |
+| **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas (buffered)** | **ssd1306 nano engine (buffered)** | **Adafruit_SSD1306 (buffered)** | **U8G2 (buffered)** |
 | :-------- |:---:|:---:|:---------|:----|:----|
 | clear buffer/screen |  2559us  |  390us   | 393us | _**388us**_ | 391us |
 | **send buffer**  |  N/A  |  2769us  | 2756us | _**2693us**_ | 3543us |
@@ -15,7 +15,7 @@ MCU: Atmega328p
 
 ## Performance I2C tests (ssd1306 128x64 i2c) as for 27 MAR 2018
 
-| **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas** | **ssd1306 nano engine** | **Adafruit_SSD1306** | **U8G2** |
+| **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas (buffered)** | **ssd1306 nano engine (buffered)** | **Adafruit_SSD1306 (buffered)** | **U8G2 (buffered)** |
 | :-------- |:---:|:---:|:---------|:----|:----|
 | clear buffer/screen      | 37868us |  390us   | 393us   | _**388us**_   | 391us  |
 | **send buffer**   |  N/A  | 38101us  | _**38091us**_ | 39581us | 42196s |
