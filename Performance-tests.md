@@ -7,7 +7,7 @@ MCU: Atmega328p
 | :-------- |:---:|:---:|:---------|:----|:----|
 | clear buffer/screen |  2559us  |  390us   | 393us | 388us | 391us |
 | **send buffer**  |  N/A  |  2769us  | 2756us | 2693us | 3543us |
-| rect 32x32   |  317us   |  663us   | 738us | 63us | 171us |
+| rect 32x32   |  317us   |  663us   | 738us | 100us | 171us |
 | 6x8 Hello, world! | 335us | 723us | 764us | 6448us | 5651us |
 | 6x8 Hello, world! 2x size | 2516us | 2873us | N/A | 6449us | N/A |
 
@@ -19,7 +19,7 @@ MCU: Atmega328p
 | :-------- |:---:|:---:|:---------|:----|:----|
 | clear buffer/screen      | 37868us |  390us   | 393us   | 388us   | 391us  |
 | **send buffer**   |  N/A  | 38101us  | 38091us | 39581us | 42196s |
-| rect 32x32        |  4065us  |  663us   | 738us   | 64us    | 171us  |
+| rect 32x32        |  4065us  |  663us   | 738us   | 100us    | 171us  |
 | 6x8 Hello, world! | 3279us   | 704us    | 672us   | 6449us  | 5651us |
 | 6x8 Hello, world! 2x size | 14447us | 2997us | N/A | 6450us | N/A |
 
