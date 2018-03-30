@@ -39,4 +39,5 @@ Currently only MINGW32 is supported.
 For MinGW32 use the script below:
 > cd ssd1306\tools<br>
 > build_and_run.bat ssd1306_demo
+> build_and_run.bat "games/arkanoid"
 
