@@ -1,7 +1,7 @@
 LCD: ssd1306 128x64 monochrome<br>
 MCU: Atmega328p
 
-## Performance SPI tests (ssd1306 128x64 spi) as for 27 MAR 2018
+## Performance SPI tests (ssd1306 128x64 spi) as for 03 APR 2018
 
 | **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas (buffered)** | **ssd1306 nano engine (buffered)** | **Adafruit_SSD1306 (buffered)** | **U8G2 (buffered)** |
 | :-------- |:---:|:---:|:---------|:----|:----|
@@ -13,7 +13,7 @@ MCU: Atmega328p
 
 *Note:* For all buffered (canvas) operations `send buffer` time should be added to get the result on LCD
 
-## Performance I2C tests (ssd1306 128x64 i2c) as for 27 MAR 2018
+## Performance I2C tests (ssd1306 128x64 i2c) as for 03 APR 2018
 
 | **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas (buffered)** | **ssd1306 nano engine (buffered)** | **Adafruit_SSD1306 (buffered)** | **U8G2 (buffered)** |
 | :-------- |:---:|:---:|:---------|:----|:----|
