@@ -4,6 +4,7 @@
 
   * [How to reduce code size](#how-to-reduce-code-size)
   * [How to debug application](#how-to-debug-application)
+  * [How to add new font](#how-to-add-new-font)
 
 [tocend]: # (toc end)
 
@@ -22,3 +23,7 @@ When working with micro controllers debugging application takes much time. It is
   3. use [SDL emulation](../How-to-run-emulator-mode) mode, embedded to ssd1306 library, and run your code on PC.
 
 The third-way greatly speeds up code development, since you use all standard PC debugging tools, but requires some accuracy from developer when working with hardware. All ssd1306 examples can be run on PC (both in Linux and Windows OS), you can use them as start point for your project.
+
+## How to add new font
+
+Refer to [How to create new font](../How-to-create-new-font-for-the-library) instructions.
