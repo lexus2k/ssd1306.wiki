@@ -5,6 +5,7 @@
   * [How to reduce code size](#how-to-reduce-code-size)
   * [How to debug application](#how-to-debug-application)
   * [How to add new font](#how-to-add-new-font)
+  * [How to run demos on raspberry pi](how-to-run-demos-on-raspberry-pi)
 
 [tocend]: # (toc end)
 
@@ -27,3 +28,23 @@ The third-way greatly speeds up code development, since you use all standard PC 
 ## How to add new font
 
 Refer to [How to create new font](../How-to-create-new-font-for-the-library) instructions.
+
+## How to run demos on raspberry pi
+
+You need to through several simple steps prior to running demo code on raspberry:
+
+  **I2C**
+  1. Enable i2c in raspi-config (please, refer to official instructions)
+  2. reboot your raspberry
+  3. run `sudo modprobe i2c-dev` to make i2c-1 interface available in /dev/.
+
+  **SPI**
+  1. Enable SPI in raspi-config (please, refer to official instructions)
+  2. reboot your raspberry
+
+Now compile the demo, you want, and run it like in this example:
+> cd ssd1306/tools<br>
+> ./build_and_run.sh -p linux demos/ssd1306_demo<br>
+> sudo ../bld/demos/ssd1306_demo.out
+
+Note: `sudo` is required only for SPI-based demo, because demo needs to export gpio to control RST, D/C pins. 
