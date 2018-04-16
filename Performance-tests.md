@@ -6,7 +6,7 @@ MCU: Atmega328p
 | **Test** | **ssd1306 direct API** | **ssd1306 gfx canvas (buffered)** | **ssd1306 nano engine (buffered)** | **Adafruit_SSD1306 (buffered)** | **U8G2 (buffered)** |
 | :-------- |:---:|:---:|:---------|:----|:----|
 | clear buffer/screen |  2492us  |  390us   | 393us | _**388us**_ | 391us |
-| **send buffer**  |  N/A  |  2769us  | _**2247us**_ | 2693us | 3543us |
+| **send buffer**  |  N/A  |  2769us  | _**2053us**_ | 2693us | 3543us |
 | rect 32x32   |  305us   |  663us   | 163us | _**100us**_ | 171us |
 | 6x8 Hello, world! | _**328us**_ | 723us | 674us | 6448us | 5651us |
 | 6x8 Hello, world! 2x size | _**2490us**_ | 2873us | N/A | 6449us | N/A |
