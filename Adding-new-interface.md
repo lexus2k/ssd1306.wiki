@@ -27,7 +27,12 @@ void transmissionEnd(void)
 
 void interfaceSendByte(uint8_t data)
 {
-    // send byte over interface, you use
+    // send byte over interface here
+}
+
+void interfaceSendBytes(const uint8_t *buffer, uint16_t len)
+{
+    // send len bytes over interface here
 }
 
 void interfaceClose(void)
@@ -49,12 +54,11 @@ void transmissionDataStart(void)
 
 void setup()
 {
-    ssd1306_startTransmission = &transmissionStart;
-    ssd1306_endTransmission   = &transmissionEnd;
-    ssd1306_sendByte          = &interfaceSendByte;
-    ssd1306_closeInterface    = &interfaceClose;
-    ssd1306_commandStart      = &transmissionCommandStart;
-    ssd1306_dataStart         = &transmissionDataStart;
+    ssd1306_intf.start = &transmissionStart;
+    ssd1306_intf.stop  = &transmissionEnd;
+    ssd1306_intf.send  = &interfaceSendByte;
+    ssd1306_intf.close = &interfaceClose;
+    ssd1306_intf.send_buffer = &interfaceSendBytes;
     ...
     # init your interface here
     interfaceInit();
