@@ -16,6 +16,12 @@
 For atmega328p ssd1331 display initialization code needs 392 bytes, but you also need to initialize SPI interface to communicate with display module. Arduino SPI library for atmega328p eats another 892 bytes. Adding single `ssd1306_clearScreen()` to your program need another 88 bytes of flash (calling `ssd1306_clearScreen()` twice from the sketch needs 88 bytes for first call + 4 bytes for second call). Thus, the idea is clear: it is ok to call specific function several times from source code, but number of different used functions should be reduced. <br><br>
 There is very helpful script for AVR controllers in ssd1306/tools directory: `avrparse.bat` for Windows and `avrparse.sh` for Linux, it provides detailed information on functions and data variables space consumption.
 
+**_Not to use Arduino IDE for compilation, or use workaround in ssd1306 library_**
+
+Arduino IDE is specific IDE, limiting compiling capabilities too heavy. Ssd1306 library supports many interfaces, and compile all supported interfaces for your chosen platform. It is deal of the linker to remove not used code. But some Arduino IDE core libraries do not allow linker to throw out unused code due to their implementation (Serial.h, Wire.h, etc.). So, if you do not use Wire interface to reduce binary size, you need to tell SSD1306 library to not compile Wire support at all. This can be done in two ways:
+1. Not to use Arduino IDE (arduino builder), and pass SSD1306_DISABLE_WIRE_SUPPORT (for example) definition when compiling library
+2. Use workaround way and edit `ssd1306_hal/UserSettings.h` file and uncomment SSD1306_DISABLE_WIRE_SUPPORT
+
 ## How to debug application
 
 When working with micro controllers debugging application takes much time. It is big deal to get logs from the program running on micro controller. There are several ways to solve the problem:
