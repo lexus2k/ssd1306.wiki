@@ -3,10 +3,11 @@
 The ssd1306 library sources structure:
  * examples/   Sketches, some of which can be compiled for any platform
  * src/        Main library sources
-   * hal/      HAL layer.
+   * ssd1306_hal/      HAL layer.
    * intf/     Interface functions
-   * i2c/      
-   * spi/
+     * i2c/      
+     * spi/
+     * vga/
    * lcd/      Display initialization
    * ssd1306.c Common graphics API
    * ssd1331_api.c  SSD1331 specific API
