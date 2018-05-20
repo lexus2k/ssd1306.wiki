@@ -91,7 +91,6 @@ void setup()
 {
     /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
     ssd1331_96x64_spi_init(3, 4, 5);
-    ssd1331_setMode(0);             // initialize display in horizontal addressing mode
 
     engine.begin();
     engine.setFrameRate(30);
