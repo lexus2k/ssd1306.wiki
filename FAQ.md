@@ -20,7 +20,7 @@ There is very helpful script for AVR controllers in ssd1306/tools directory: `av
 
 Arduino IDE is specific IDE, limiting compiling capabilities too heavy. Ssd1306 library supports many interfaces, and compile all supported interfaces for your chosen platform. It is deal of the linker to remove not used code. But some Arduino IDE core libraries do not allow linker to throw out unused code due to their implementation (Serial.h, Wire.h, etc.). So, if you do not use Wire interface to reduce binary size, you need to tell SSD1306 library to not compile Wire support at all. This can be done in two ways:
 1. Not to use Arduino IDE (arduino builder), and pass SSD1306_DISABLE_WIRE_SUPPORT (for example) definition when compiling library
-2. Use workaround way and edit `ssd1306_hal/UserSettings.h` file and uncomment SSD1306_DISABLE_WIRE_SUPPORT
+2. Use workaround way and edit `ssd1306_hal/UserSettings.h` file and comment CONFIG_ARDUINO_WIRE_LIBRARY_ENABLE and/or CONFIG_ARDUINO_SPI_LIBRARY_ENABLE.
 
 ## How to debug application
 
