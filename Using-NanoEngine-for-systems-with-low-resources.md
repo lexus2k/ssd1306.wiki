@@ -10,6 +10,7 @@
   * [Reading keys with NanoEngine](#reading-keys-with-nanoengine)
   * [Draw monochrome bitmap](#draw-monochrome-bitmap)
   * [What if not to use draw callbacks](#what-if-not-to-use-draw-callbacks)
+  * [Using Adafruit GFX with NanoEngine](#using-adafruit-gfx-with-nanoengine)
 
 [tocend]: # (toc end)
 
@@ -187,3 +188,55 @@ void loop()
     engine.display();
 }
 ```
+
+## Using Adafruit GFX with NanoEngine
+
+Many developers are familiar with nice AdafruitGFX library. It provides rich set of graphics functions. Starting with 1.7.0 ssd1306 library it is possible to use AdafruiGFX api in combination with NanoEngine. And it is really easy.
+You need to remember only, that AdafruitGFX uses different approach, when working with rectangles and monochrome images. NanoCanvas expects monochrome bitmaps in native ssd1306 format, while Adafruit uses more native format for human. If you compare an example below with examples above you will understand, what's the difference (heartImage). Refer to AdafruitGFX documentation.
+
+```cpp
+// Define this before including library header, this will give Adafruit GFX support
+// !!! Don't forget to install AdafruitGFX library to your Arduino IDE !!!
+#define CONFIG_ADAFRUIT_GFX_ENABLE
+
+#include "ssd1306.h"
+#include "nano_engine.h"
+
+// Now you can use AdafruitGFX by referencing engine.canvas
+NanoEngine<ADATILE_8x8_RGB8> engine;
+
+const PROGMEM uint8_t heartImage[8] =
+{
+    0B01100110,
+    0B11111001,
+    0B11111101,
+    0B11111111,
+    0B01111110,
+    0B00111100,
+    0B00011000,
+    0B00000000
+};
+
+bool drawAll()
+{
+    engine.canvas.fillScreen( 0 );
+    engine.canvas.drawBitmap1(10, 20, heartSprite, 8, 8, RGB_COLOR8(255,0,0)); // draw bitmap with red color
+    return true;
+}
+
+void setup()
+{
+    /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
+    ssd1331_96x64_spi_init(3, 4, 5);
+    engine.begin();
+    engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
+    engine.refresh();                // Makes engine to refresh whole display content at start-up
+}
+
+void loop()
+{
+    if (!engine.nextFrame()) return;
+    engine.display();                // refresh display content
+}
+```
+
