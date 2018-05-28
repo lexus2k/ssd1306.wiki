@@ -182,7 +182,7 @@ const uint8_t heartSprite[8] PROGMEM =
 };
 
 NanoEngine8 engine;
-NanoSprite<NanoEngine8 engine> sprite( {0, 0}, {8, 8}, heartSprite );
+NanoSprite<NanoEngine8, engine> sprite( {0, 0}, {8, 8}, heartSprite );
 
 bool drawAll()
 {
