@@ -272,7 +272,7 @@ const PROGMEM uint8_t heartImage[8] =
 bool drawAll()
 {
     engine.canvas.fillScreen( 0 );
-    engine.canvas.drawBitmap1(10, 20, heartSprite, 8, 8, RGB_COLOR8(255,0,0)); // draw bitmap with red color
+    engine.canvas.drawBitmap(10, 20, heartSprite, 8, 8, RGB_COLOR8(255,0,0)); // draw bitmap with red color
     return true;
 }
 
