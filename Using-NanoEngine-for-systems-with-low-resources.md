@@ -9,6 +9,7 @@
   * [Simple NanoEngine demo](#simple-nanoengine-demo)
   * [Reading keys with NanoEngine](#reading-keys-with-nanoengine)
   * [Draw monochrome bitmap](#draw-monochrome-bitmap)
+  * [Draw moving bitmap](#draw-moving-bitmap)
   * [What if not to use draw callbacks](#what-if-not-to-use-draw-callbacks)
   * [Using Adafruit GFX with NanoEngine](#using-adafruit-gfx-with-nanoengine)
 
@@ -159,6 +160,57 @@ void loop()
     engine.display();                // refresh display content
 }
 ```
+
+## Draw moving bitmap
+
+In some applications like games, there is need to move bitmaps. It is easy to do this with ssd1306 library using NanoSprite objects. NanoSprite object is responsible for refreshing areas, touched by sprite. So, you need only to move sprite, where you want, the engine will take care of updating display content.
+
+```cpp
+#include "ssd1306.h"
+#include "nano_engine.h"
+
+const uint8_t heartSprite[8] PROGMEM =
+{
+    0B00001110,
+    0B00011111,
+    0B00111111,
+    0B01111110,
+    0B01111110,
+    0B00111101,
+    0B00011001,
+    0B00001110
+};
+
+NanoEngine8 engine;
+NanoSprite<NanoEngine8 engine> sprite( {0, 0}, {8, 8}, heartSprite );
+
+bool drawAll()
+{
+    engine.canvas.clear();
+    engine.canvas.setMode(0);  // We want to draw non-transparent bitmap
+    engine.canvas.setColor(RGB_COLOR8(255,0,0));  // draw with red color
+    sprite.draw();
+    return true;
+}
+
+void setup()
+{
+    /* Init SPI 96x64 RBG oled. 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C */
+    ssd1331_96x64_spi_init(3, 4, 5);
+    engine.begin();
+    engine.drawCallback( drawAll );  // Set callback to draw parts, when NanoEngine8 asks
+    engine.refresh();                // Makes engine to refresh whole display content at start-up
+}
+
+void loop()
+{
+    if (!engine.nextFrame()) return;
+    // You will see horizontal flying heart
+    sprite.moveBy( { 1, 0 } );
+    engine.display();                // refresh display content
+}
+```
+
 
 ## What if not to use draw callbacks
 
