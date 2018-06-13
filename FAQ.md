@@ -63,4 +63,4 @@ Actually porting library to new platform greatly depends on platform-specific to
   2. Prepare Makefile for your platform.
 
 For example, the library doesn't need Makefile for ESP32, because ESP32 IDF uses component system (You can find [component.mk](https://github.com/lexus2k/ssd1306/blob/master/component.mk) in ssd1306 root folder).
-Please, refer to  [ssd1306_hal/avr](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/avr)  and [ssd1306_hal/esp](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/esp) as examples.
+Please, refer to [ssd1306_hal/esp](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/esp) as good example of porting ssd1306 library.
