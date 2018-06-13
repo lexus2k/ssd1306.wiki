@@ -6,6 +6,7 @@
   * [How to debug application](#how-to-debug-application)
   * [How to add new font](#how-to-add-new-font)
   * [How to run demos on raspberry pi](how-to-run-demos-on-raspberry-pi)
+  * [How to port library to new platform](how-to-port-library-to-new-platform)
 
 [tocend]: # (toc end)
 
@@ -54,3 +55,12 @@ Now compile the demo, you want, and run it like in this example:
 > sudo ../bld/demos/ssd1306_demo.out
 
 Note: `sudo` is required only for SPI-based demo, because demo needs to export gpio to control RST, D/C pins. 
+
+## How to port library to new platform
+
+Actually porting library to new platform greatly depends on platform-specific toolchain and SDK. But there are some mandatory steps, which should be done:
+  1. Follow the steps described in [ssd1306_hal template](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/template/io.h)
+  2. Prepare Makefile for your platform.
+
+For example, the library doesn't need Makefile for ESP32, because ESP32 IDF uses component system (You can find [component.mk](https://github.com/lexus2k/ssd1306/blob/master/component.mk) in ssd1306 root folder).
+Please, refer to  [ssd1306_hal/avr](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/avr)  and [ssd1306_hal/esp](https://github.com/lexus2k/ssd1306/blob/master/src/ssd1306_hal/esp) as examples.
