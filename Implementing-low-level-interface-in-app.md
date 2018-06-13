@@ -2,7 +2,7 @@
 
 These actions can be required if OLED display controller, you use, supports some non-standard interface.
 
-## Adding new interface
+## Implementing low level interface in app
 
 If you need to add support for new interface to the library, just implement
 interface specific functions and assign them to function pointers, defined in intf/ssd1306_interface.h header file:
