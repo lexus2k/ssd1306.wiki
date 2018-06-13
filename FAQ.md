@@ -5,8 +5,8 @@
   * [How to reduce code size](#how-to-reduce-code-size)
   * [How to debug application](#how-to-debug-application)
   * [How to add new font](#how-to-add-new-font)
-  * [How to run demos on raspberry pi](how-to-run-demos-on-raspberry-pi)
-  * [How to port library to new platform](how-to-port-library-to-new-platform)
+  * [How to run demos on raspberry pi](#how-to-run-demos-on-raspberry-pi)
+  * [How to port library to new platform](#how-to-port-library-to-new-platform)
 
 [tocend]: # (toc end)
 
