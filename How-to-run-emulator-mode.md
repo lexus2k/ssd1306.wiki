@@ -21,7 +21,7 @@ There is helper script in `ssd1306/tools` directory: ./build_and_run.sh
 The following command will run example:
 > cd ssd1306/tools<br>
 > ./build_and_run.sh -p linux -e -f demos/ssd1306_demo<br>
-> ./build_and_run.sh =p linux -e -f games/arkanoid
+> ./build_and_run.sh -p linux -e -f games/arkanoid
 
 If you use old shell, then the script may not work correctly (due to the issue with parsing arguments), then you can compile and run using make command options:
 > cd ssd1306/examples<br>
