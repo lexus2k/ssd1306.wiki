@@ -47,3 +47,5 @@ You can easily add new fonts to your application, generating font directly from 
     ssd1306_setFreeFont(YOUR_FONT_NAME);
     ssd1306_printFixed(0,  8, "Hello", STYLE_NORMAL);
 ```
+
+check YOUR_FONT_NAME in generated header file.
