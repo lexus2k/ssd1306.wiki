@@ -9,7 +9,7 @@ Here are some helpful links:
 * [Key Features](https://github.com/lexus2k/ssd1306/#key-features)
 * [Supported displays](https://github.com/lexus2k/ssd1306/#supported-displays)
 * [Supported platforms](https://github.com/lexus2k/ssd1306/#supported-platforms)
-* [FAQ](../FAQ)
+* [FAQ](FAQ)
 
 ## Setup
 
