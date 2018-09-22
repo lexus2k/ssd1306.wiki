@@ -7,6 +7,7 @@
   * [How to add new font](#how-to-add-new-font)
   * [How to run demos on raspberry pi](#how-to-run-demos-on-raspberry-pi)
   * [How to port library to new platform](#how-to-port-library-to-new-platform)
+  * [How to create new font for the library](How-to-create-new-font-for-the-library)
 
 [tocend]: # (toc end)
 
