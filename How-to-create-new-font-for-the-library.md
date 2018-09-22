@@ -7,8 +7,8 @@ You can easily add new fonts to your application, using (GLCD Font Creator)[http
 
 1. Download and install [GLCD Font Creator](https://www.mikroe.com/glcd-font-creator)
 2. Download and install Python 2.7
-    * Download and install pip
-    * Download and install freetype_py
+    * Download and install pip: `sudo apt-get install python-pip`
+    * Download and install freetype_py: `sudo pip install freetype-py` or `pip install freetype-py`
 3. Generate the font, you need, in GLCD Font Creator application.
 4. Export created font by pressing "Export to GLCD" button to some file glcdfont.c
 ![Export font](img/glcd_export.png)
@@ -26,8 +26,8 @@ You can easily add new fonts to your application, generating font directly from 
 
 ### Fixed width fonts
 1. Download and install Python 2.7 (if you don't have it)
-    * Download and install pip
-    * Download and install freetype_py
+    * Download and install pip: `sudo apt-get install python-pip`
+    * Download and install freetype_py: `sudo pip install freetype-py` or `pip install freetype-py`
 > sudo pip install freetype-py
 
 2. Generate the font, you need, directly from ttf file by running python script fontgenerator.py from ssd1306/tools directory
