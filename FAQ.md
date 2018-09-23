@@ -2,6 +2,7 @@
 
 [tocstart]: # (toc start)
 
+  * [There is garbage on the display](#there-is-garbage-on-the-display)
   * [How to reduce code size](#how-to-reduce-code-size)
   * [How to debug application](#how-to-debug-application)
   * [How to add new font](#how-to-add-new-font)
@@ -10,6 +11,17 @@
   * [How to create new font for the library](How-to-create-new-font-for-the-library)
 
 [tocend]: # (toc end)
+
+## There is garbage on the display
+
+There can be several root causes for the garbage observed:
+ * Check max i2c or spi interface freqyency, supported by your display
+ * Check if correct ssd1306 library mode is used with specific API functions
+
+Frequency can be changed inside of ssd1306 library. You need to find the code, which works for your platform. In general ssd1306 library sets the frequency, supported by your display. But there are a lot of hardware solutions from reach amount of lcd display manufactures. We assume that frequency tuning may be necessary in ssd1306 library code.
+
+As for ssd1306 library mode, ssd1306 library has 2 sets of functions: with 8 suffix (like ssd1306_printFixed8()) and without 8 suffix (like ssd1306_printFixed()).<br> Functions without the suffix work ONLY in ssd1306 compatible mode, that is: GDRAM addressing mechanism is the same as for ssd1306 controller. Such addressing has some limitations.<br>
+Functions with the suffix 8 work ONLY in native mode for selected display. By default, for any supported display the ssd1306 library works in ssd1306 compatible mode. And it is possible to switch between modes using `ssd1306_setMode()`.
 
 ## How to reduce code size
 
