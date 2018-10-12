@@ -47,7 +47,7 @@ The third-way greatly speeds up code development, since you use all standard PC 
 
 ## How to add new font
 
-Refer to [How to create new font](../How-to-create-new-font-for-the-library) instructions.
+Refer to [How to create new font](How-to-create-new-font-for-the-library) instructions.
 
 ## How to run demos on raspberry pi
 
