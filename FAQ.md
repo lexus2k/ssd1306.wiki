@@ -6,6 +6,7 @@
   * [How to reduce code size](#how-to-reduce-code-size)
   * [How to debug application](#how-to-debug-application)
   * [How to add new font](#how-to-add-new-font)
+  * [How to use my own i2c/spi instead of built-in ones](#how-to-use-my-own-i2cspi-instead-of-built-in-ones)
   * [How to run demos on raspberry pi](#how-to-run-demos-on-raspberry-pi)
   * [How to port library to new platform](#how-to-port-library-to-new-platform)
   * [How to create new font for the library](How-to-create-new-font-for-the-library)
@@ -48,6 +49,10 @@ The third-way greatly speeds up code development, since you use all standard PC 
 ## How to add new font
 
 Refer to [How to create new font](How-to-create-new-font-for-the-library) instructions.
+
+## How to use my own i2c/spi instead of built-in ones
+
+If you already have some i2c or spi interface implementation and do not need the one, built-in ssd1306 library, you can easily make the library to work with your implementation. Refer to [wiki](Implementing-own-low-level-interface-for-ssd1306-library) instructions.
 
 ## How to run demos on raspberry pi
 
