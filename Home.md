@@ -1,7 +1,6 @@
-# SSD1306/SSD1331/SSD1351/IL9163/ST7735/PCD8544/Nokia5110 display driver
+# ssd1306 ssd1331 ssd1351 il9163 st7735 pcd8544 Nokia5110 display driver
 
-Welcome to SSD1306/SSD1331/SSD1351/IL9163/ST7735/PCD8544/Nokia5110 display driver wiki.
-Here are some helpful links:
+Welcome to display driver wiki. Here are some helpful links:
 
 ## Introduction
 
