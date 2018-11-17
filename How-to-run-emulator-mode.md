@@ -1,6 +1,6 @@
 # HOW to run emulator mode
 
-The library supports SSD1306/SSD1331 OLED emulation mode, so you can check your code prior to running it on real hardware.
+The library supports OLED/LCD emulation mode, so you can check your code prior to running it on real hardware.
 At present only Linux OS and MinGW32 are supported, but you're welcome to add true Windows OS support.
 Please remember: since emulation runs on HOST OS, the code will be compiled with host gcc/g++ compiler.
 
