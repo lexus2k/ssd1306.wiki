@@ -42,3 +42,12 @@ For MinGW32 use the script below:
 > build_and_run.bat "demos/ssd1306_demo"<br>
 > build_and_run.bat "games/arkanoid"
 
+## How to run lode runner demo on PC
+
+Linux:
+> cd ssd1306\tools<br>
+> ./build_and_run.sh -p linux -e -f games/lode_runner<br>
+
+Windows:
+> cd ssd1306\tools<br>
+> build_and_run.bat "games/lode_runner"<br>
