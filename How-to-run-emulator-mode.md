@@ -1,5 +1,16 @@
 # HOW to run emulator mode
 
+[tocstart]: # (toc start)
+
+  * [Emulator core](#emulator-core)
+  * [Preparing environment for Linux](#preparing-environment-for-linux)
+  * [Preparing environment for Windows](#preparing-environment-for-windows)
+  * [Compiling example and running emulation in Linux](#compiling-example-and-running-emulation-in-linux)
+  * [Compiling example and running emulation in Windows](#compiling-example-and-running-emulation-in-windows)
+  * [How to run lode runner demo on PC](#how-to-run-lode-runner-demo-on-pc)
+
+[tocend]: # (toc end)
+
 The library supports OLED/LCD emulation mode, so you can check your code prior to running it on real hardware.
 At present only Linux OS and MinGW32 are supported, but you're welcome to add true Windows OS support.
 Please remember: since emulation runs on HOST OS, the code will be compiled with host gcc/g++ compiler.
