@@ -8,7 +8,7 @@
   * [Main idea of NanoEngine](#main-idea-of-nanoengine)
   * [Simple NanoEngine demo](#simple-nanoengine-demo)
   * [Reading keys with NanoEngine](#reading-keys-with-nanoengine)
-  * [Draw monochrome bitmap](#draw-monochrome-bitmap)
+  * [Draw static monochrome bitmap](#draw-static-monochrome-bitmap)
   * [Draw moving bitmap](#draw-moving-bitmap)
   * [What if not to use draw callbacks](#what-if-not-to-use-draw-callbacks)
   * [Using Adafruit GFX with NanoEngine](#using-adafruit-gfx-with-nanoengine)
@@ -116,7 +116,7 @@ void loop()
 }
 ```
 
-## Draw monochrome bitmap
+## Draw static monochrome bitmap
 
 ```cpp
 #include "ssd1306.h"
