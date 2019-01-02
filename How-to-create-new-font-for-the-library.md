@@ -3,7 +3,7 @@ The library supports different font formats. To get exact information on font fo
 
 ## Creating new font using GLCD Font Creator (fixed width fonts)
 
-You can easily add new fonts to your application, using (GLCD Font Creator)[https://www.mikroe.com/glcd-font-creator] application.
+You can easily add new fonts to your application, using [GLCD Font Creator](https://www.mikroe.com/glcd-font-creator) application.
 
 1. Download and install [GLCD Font Creator](https://www.mikroe.com/glcd-font-creator)
 2. Download and install Python 2.7
