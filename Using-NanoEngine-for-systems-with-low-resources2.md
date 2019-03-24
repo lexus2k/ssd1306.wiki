@@ -229,7 +229,7 @@ If you don't want to use draw callbacks in your application, but still need a po
 // Init SPI 128x64 monochrome oled.
 // 3 - RESET, 4 - CS (can be omitted, oled CS must be pulled down), 5 - D/C
 DisplaySSD1306_128x64_SPI display(3,{-1, 4, 5, 0,-1,-1});
-NanoEngine<BUFFER_128x64_MONO,DisplaySSD1306_128x64_SPI> engine(display);
+NanoEngine<TILE_128x64_MONO,DisplaySSD1306_128x64_SPI> engine(display);
 
 void setup()
 {
